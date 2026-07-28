@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brohders Bakery - Vive con energía</title>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- ESTILOS GENERALES Y VARIABLES --- */
+        :root {
+            --primary-color: #d97706;
+            --secondary-color: #27272a;
+            --bg-light: #fefce8;
+            --text-dark: #1f2937;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & NAVEGACIÓN --- */
+        header {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-box {
+            background: #111;
+            border: 2px solid var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .logo-box h2 {
+            color: var(--white);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .logo-box span {
+            color: var(--primary-color);
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80') center/cover;
+            height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* --- SECCIONES REUTILIZABLES --- */
+        section {
+            padding: 4rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            display: block;
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- NOSOTROS (MISIÓN Y VISIÓN) --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .about-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .about-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        /* --- PRODUCTOS --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            color: var(--secondary-color);
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* --- TESTIMONIOS --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-style: italic;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            font-style: normal;
+            margin-top: 1rem;
+            color: var(--primary-color);
+            text-align: right;
+        }
+
+        /* --- FORMULARIO Y CONTACTO --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        form input, form select, form textarea {
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            width: 100%;
+        }
+
+        form button {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        form button:hover {
+            background-color: #b45309;
+        }
+
+        /* --- FOOTER Y REDES SOCIALES --- */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- RESPONSIVE / MÓVIL --- */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--secondary-color);
+                padding: 1rem;
+                text-align: center;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+                color: var(--white);
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            section {
+                padding: 2.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <header>
+        <div class="">
+    <img src="loga.jpg" alt="Brohders Bakery." class="logo-img">
+</div>
+        <div class="nav-container">
+            <div class="">
+    
+</div>
+                </div>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-menu" id="nav-list">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#testimonios">Clientes</a></li>
+                    <li><a href="#contacto">Citas / Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero">
+        <h1>BROHDERS BAKERY
+</h1>
+        <p>Vive con energía. Sabor artesanal, frescura y la mejor calidad en cada producto.</p>
+    </section>
+
+    <!-- MISIÓN Y VISIÓN -->
+    <section id="nosotros">
+        <h2 class="section-title">Nuestra Filosofía</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3><i class="fas fa-bullseye" style="color:var(--primary-color)"></i> Misión</h3>
+                <p>Ofrecer panadería artesanal y productos de la más alta calidad, elaborados con ingredientes seleccionados para nutrir a las familias y brindar una experiencia deliciosa y saludable todos los días.</p>
+            </div>
+            <div class="about-card">
+                <h3><i class="fas fa-eye" style="color:var(--primary-color)"></i> Visión</h3>
+                <p>Ser la marca líder de panadería en la región, reconocida por nuestro compromiso con el bienestar de nuestros clientes, la innovación en nuestros productos integrales y el sabor inigualable.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS CON IMÁGENES REALES EN LÍNEA -->
+    <section id="productos">
+        <h2 class="section-title">Nuestros Productos</h2>
+        <div class="products-grid">
+            
+            <!-- Pan Integral -->
+            <div class="product-card">
+                <img src="semillas.png" alt="Pan Integral">
+                <div class="product-info">
+                    <h3 class="product-title">Pan Integral de Semillas</h3>
+                    <div class="product-price">Q27.50</div>
+                    <p class="product-desc">Ingredientes: Harina de trigo integral, semilla de ajonjolí, semilla de pepitoria, semilla de girasol, aceite vegetal, azúcar, sal, levadura, monoglicéridos de ácidos grasos como emulsificantes, propionato de calcio (menos del 0.3%).
+
+Peso: 770 g
+
+Vida útil: 18 días a temperatura ambiente (15–28°C). Hasta 3 meses en congelación (-18°C).</p>
+                </div>
+            </div>
+
+            <!-- Pan de Avena -->
+            <div class="product-card">
+                <img src="avena.png" alt="Pan de Avena">
+                <div class="product-info">
+                    <h3 class="product-title">Pan de Avena</h3>
+                    <div class="product-price">Q30.25</div>
+                    <p class="product-desc">Pan integral enriquecido con hojuelas de avena, de consistencia suave y resistente. ¡Ideal para tus desayunos!</p>
+                </div>
+            </div>
+
+            <!-- Pan Blanco -->
+            <div class="product-card">
+                <img src="blanco.png">
+                <div class="product-info">
+                    <h3 class="product-title">Pan Blanco Artesanal</h3>
+                    <div class="product-price">Q32.00</div>
+                    <p class="product-desc">Tradicional pan blanco suave con corteza dorada y miga esponjosa, perfecto para tus sándwiches preferidos.</p>
+                </div>
+            </div>
+
+            <!-- Pan de Canela y Pasas -->
+            <div class="product-card">
+                <img src="canela.png">
+                <div class="product-info">
+                    <h3 class="product-title">Pan de Canela y Pasas</h3>
+                    <div class="product-price">Q25.75</div>
+                    <p class="product-desc">Aromático pan dulce sazonado con canela natural y pasas jugosas. Perfecto para acompañar tu café o té.</p>
+                </div>
+            </div>
+
+            <!-- Granola -->
+            <div class="product-card">
+                <img src="granola.png" alt="Granola">
+                <div class="product-info">
+                    <h3 class="product-title">Granola Crujiente</h3>
+                    <div class="product-price">Q70.00</div>
+                    <p class="product-desc">Mezcla horneada de avena, miel, frutos secos y almendras. Fuente natural de proteínas y energía.</p>
+                </div>
+            </div>
+
+            <!-- Pan de Hamburguesa -->
+            <div class="product-card">
+                <img src="hamburguesa.png">
+                <div class="product-info">
+                    <h3 class="product-title">Pan de Hamburguesa Gourmet</h3>
+                    <div class="product-price">Q35.00 (Pack x 4)</div>
+                    <p class="product-desc">Bollos suaves y resistentes tipo Brioche, con sésamo espolvoreado, ideales para preparar la hamburguesa perfecta.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios">
+        <h2 class="section-title">Clientes Satisfechos</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p>"El pan de canela y pasas es increíble, tiene el toque de dulzura justo. Siempre compro aquí el pan para toda la semana."</p>
+                <div class="testimonial-author">- María Rodríguez</div>
+            </div>
+            <div class="testimonial-card">
+                <p>"Me encanta el pan integral de avena, es muy suave y resistente para hacer sándwiches. Excelente calidad."</p>
+                <div class="testimonial-author">- Carlos Gómez</div>
+            </div>
+            <div class="testimonial-card">
+                <p>"La atención al cliente es fantástica y los panes de hamburguesa gourmet hacen que mis cenas familiares sean otro nivel."</p>
+                <div class="testimonial-author">- Ana Martínez</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO Y CITAS -->
+    <section id="contacto">
+        <h2 class="section-title">Haz tu Cita o Contáctanos</h2>
+        <div class="contact-container">
+            <div>
+                <h3>Visítanos en Calzada La Paz zona 17 en Centro de Negocios La Paz Bodega 514 o Haz un Pedido Especial</h3>
+                <p style="margin-bottom: 1rem;">¿Necesitas un pedido al por mayor o agendar una cita para retirar en tienda? Completa el formulario y nos comunicaremos contigo.</p>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--primary-color);"></i> Disponible en principales supermercados, La Torre, Walmart y PriceSmart.</p>
+                <p><i class="fas fa-phone" style="color:var(--primary-color);"></i> +502 2326 0100</p>
+                <p><i class="fas fa-envelope" style="color:var(--primary-color);"></i> contacto@brohdersbakery.com</p>
+            </div>
+            
+            <form id="appointment-form">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="tel" placeholder="Teléfono de contacto" required>
+                <select required>
+                    <option value="" disabled selected>Selecciona el motivo</option>
+                    <option value="cita">Agendar cita de pedido</option>
+                    <option value="mayorista">Consulta mayorista</option>
+                    <option value="contacto">Contacto general</option>
+                </select>
+                <textarea rows="4" placeholder="Escribe tus comentarios o detalles del pedido..." required></textarea>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; Brohders Bakery. Todos los derechos reservados.</p>
+        <p><em>Est. 2007 - Vive con energía</em></p>
+        
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://whatsapp.com" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Menú desplegable para móviles
+        const menuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        menuToggle.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+
+        // Envio de formulario
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por comunicarte con Brohders Bakery! Nos pondremos en contacto contigo pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
